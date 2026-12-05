@@ -1,0 +1,67 @@
+.navbar.navbar-dark {
+    background-color: rebeccapurple !important;
+}
+
+.navbar .navbar-nav {
+    background-color: rebeccapurple;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.navbar .nav-item .nav-link {
+    padding: 10px 20px;
+    border-radius: 4px;
+}
+
+
+.navbar .nav-item .nav-link.btn-registrate {
+    background-color: #007bff;
+    color: white !important;
+    border: 1px solid white;
+}
+
+.btn-save {
+    background-color: #007bff;
+    color: white;
+    border: 3px solid black;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.btn-save:hover,
+.btn-save:focus{
+    background-color: #F7622F;
+}
+
+
+
+.navbar .nav-item .nav-link.btn-other {
+    background-color: rebeccapurple;
+    color: white !important;
+    border: 1px solid white;
+}
+
+.navbar .nav-item .nav-link.btn-registrate:hover,
+.navbar .nav-item .nav-link.btn-registrate:focus,
+.navbar .nav-item .nav-link.btn-other:hover,
+.navbar .nav-item .nav-link.btn-other:focus {
+    background-color: #F7622F !important;
+    color: white !important;
+}
+
+.dropdown-menu {
+    background-color: white;
+}
+
+.dropdown-item.btn-other {
+    color: #333;
+}
+
+.dropdown-item.btn-other:hover,
+.dropdown-item.btn-other:focus {
+    background-color: #F7622F;
+    color: white;
+}

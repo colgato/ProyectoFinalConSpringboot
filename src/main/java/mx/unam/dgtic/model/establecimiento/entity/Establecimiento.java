@@ -3,8 +3,8 @@ package mx.unam.dgtic.model.establecimiento.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-import mx.unam.dgtic.model.entity.Producto;
-import mx.unam.dgtic.model.entity.Trabajador;
+import mx.unam.dgtic.model.producto.entity.Producto;
+import mx.unam.dgtic.model.trabajador.entity.Trabajador;
 
 import java.util.List;
 
@@ -22,18 +22,19 @@ public class Establecimiento {
     private int id;
 
     @Column
-    @Size(max = 100, message = "${notationEntityMessages.businessNameOverflow}")
-    @NotBlank(message = "${notationEntityMessages.businessNameBlank}")
+    @Size(max = 100, message = "{notationEntityMessages.businessNameOverflow}")
+    @NotBlank(message = "{notationEntityMessages.businessNameBlank}")
     private String nombre;
 
     @Column(name = "telefono_de_contacto")
-    @Size(min = 1, max = 14, message = "${notationEntityMessages.mobileNumberOverflow}")
-    @NotBlank(message = "${notationEntityMessages.mobileNumberBlank}")
-    private String telefono_de_contacto;
+    @Size(min = 8, max = 14, message = "{notationEntityMessages.mobileNumberOverflowAndMin}")
+    @NotBlank(message = "{notationEntityMessages.mobileNumberBlank}")
+    @Pattern(regexp = "^[0-9+#]*$",
+            message = "{notationEntityMessages.mobileNumberInvalid}")
+    private String telefono;
 
     @Column
-    @Email
-    @NotBlank(message = "${notationEntityMessages.emailBlank}")
+    @Email(message = "{notationEntityMessages.emailInvalid}")
     private String correo;
 
     // Estos atributos no existen directamente en mi modelo relacional,

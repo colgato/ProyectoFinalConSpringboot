@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:replace="~{templates/general-template :: head}">
+</head>
+<body>
+<header th:replace="~{templates/general-template :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div class="row justify-content-center">
+        <form method="post" th:action="@{recibir-informacion-empresa}" th:object="${establecimientoDTO}">
+            <div th:replace="~{templates/alerts :: alerts}"/>
+
+            <!--Para nombre-->
+            <div class="col-5">
+                <label for="nombre" class="form-label">Nombre: </label>
+                <input type="text" class="form-control" id="nombre"
+                       th:field="*{nombre}"
+                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                       name="nombre" placeholder="El Crunchazo">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}"
+                     th:errors="*{nombre}"></div>
+            </div>
+
+            <!--Para correo-->
+            <div class="col-5">
+                <label for="correo" class="form-label">Correo: </label>
+                <input type="text" class="form-control" id="correo" th:field="*{correo}"
+                       th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'"
+                       name="correo" placeholder="123@example.com">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}"
+                     th:errors="*{correo}"></div>
+            </div>
+
+            <!--Para telefono-->
+            <div class="col-5">
+                <label for="telefono" class="form-label">Número telefónico: </label>
+                <input type="text" class="form-control" id="telefono" th:field="*{telefono}"
+                       th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'"
+                       name="telefono" placeholder="+52551521359874">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}"
+                     th:errors="*{telefono}"></div>
+            </div>
+            <div class="col-8">
+                <br/>
+                <button type="submit" class="btn-save">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{templates/general-template :: footer}"></footer>
+</body>
+</html>

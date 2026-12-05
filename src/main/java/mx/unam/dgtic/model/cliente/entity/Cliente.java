@@ -3,7 +3,7 @@ package mx.unam.dgtic.model.cliente.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-import mx.unam.dgtic.model.entity.Pedido;
+import mx.unam.dgtic.model.pedido.entity.Pedido;
 
 import java.util.List;
 
@@ -21,23 +21,25 @@ public class Cliente {
     private int id;
 
     @Column
-    @Size(max = 100, message = "${notationEntityMessages.nameOverflow}")
-    @NotBlank(message = "${notationEntityMessages.nameBlank}")
+    @Size(max = 100, message = "{notationEntityMessages.nameOverflow}")
+    @NotBlank(message = "{notationEntityMessages.nameBlank}")
     private String nombre;
 
     @Column
-    @Size(max = 100, message = "${notationEntityMessages.lastNameOverflow}")
-    @NotBlank(message = "${notationEntityMessages.lastNameBlank}")
+    @Size(max = 100, message = "{notationEntityMessages.lastNameOverflow}")
+    @NotBlank(message = "{notationEntityMessages.lastNameBlank}")
     private String apellidos;
 
     @Column
-    @Email
-    @NotBlank(message = "${notationEntityMessages.emailBlank}")
+    @Email(message = "{notationEntityMessages.emailInvalid}")
+    @NotBlank(message = "{notationEntityMessages.emailBlank}")
     private String correo;
 
     @Column(name = "telefono_de_contacto")
-    @Size(max = 14, message = "${notationEntityMessages.mobileNumberOverflow}")
-    private String telefono_de_contacto;
+    @Size(max = 14, message = "{notationEntityMessages.mobileNumberOverflow}")
+    @Pattern(regexp = "^[0-9+#]*$",
+            message = "{notationEntityMessages.mobileNumberInvalid}")
+    private String telefono;
 
     @OneToMany(mappedBy = "cliente")
     private List<Pedido> pedidos;
@@ -46,12 +48,12 @@ public class Cliente {
         this.id = id;
     }
 
-    public Cliente(Integer id_cliente, String nombre, String apellidos, String correo, String telefono_de_contacto) {
+    public Cliente(Integer id_cliente, String nombre, String apellidos, String correo, String telefono) {
         this.id = id_cliente;
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.correo = correo;
-        this.telefono_de_contacto = telefono_de_contacto;
+        this.telefono = telefono;
     }
 
     public Integer getId() {

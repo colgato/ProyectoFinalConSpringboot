@@ -1,13 +1,15 @@
 package mx.unam.dgtic.repository;
 
-import mx.unam.dgtic.model.entity.Producto;
+import mx.unam.dgtic.model.producto.entity.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Repository("productoRepository")
 public interface ProductoRespository extends JpaRepository<Producto, Integer> {
 
 

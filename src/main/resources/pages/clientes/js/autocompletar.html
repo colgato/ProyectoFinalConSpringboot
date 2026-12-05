@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<body>
+<script type="text/javascript" th:fragment="jsClienteAutocompletar">
+    $(window).on('load',function (){
+            $("#correo").autocomplete({
+                source: function(request,response){
+                    $.ajax({
+                        url:"/clientes/buscar-cliente-correo/"+request.term,
+                        dataType:"json",
+                        data:{ term: request.term },
+                        success: function(data){
+                            response($.map(data,function(item){
+                                return{
+                                    label: item.correo,
+                                    value:item.correo
+                                };
+                            }));
+                        },
+                    });
+                },
+                minLength: 2,
+                select: function(event,ui){
+                    $("#correo").val(ui.item.label);
+                    return false;
+                }
+            });
+        }
+    );
+
+
+</script>
+</body>
+</html>

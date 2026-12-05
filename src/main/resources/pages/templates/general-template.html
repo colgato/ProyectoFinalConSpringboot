@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVI</title>
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/bootstrap/css/jquery-ui.min.css}" rel="stylesheet">
+    <link th:href="@{/tema/base.css}" rel="stylesheet"/>
+</head>
+<body>
+
+<header th:fragment="header">
+    <div th:replace="~{templates/navigation-top-bar :: navbar}"></div>
+</header>
+
+<div th:fragment="alerts">
+    <div th:replace="~{templates/alerts :: alerts}"></div>
+</div>
+
+<footer th:fragment="footer">
+    <div th:replace="~{templates/footer :: footer}"></div>
+    <script th:src="@{/bootstrap/js/jquery-3.6.3.js}"></script>
+    <script th:src="@{/bootstrap/js/jquery-ui.min.js}"></script>
+    <script th:src="@{/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</footer>
+<script th:fragment="paginaScripts">
+    document.addEventListener("DOMContentLoaded", function () {
+
+        setTimeout(function () {
+            let alert = document.getElementById("alertMessage");
+            if (alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }
+        }, 3000);
+
+    });
+</script>
+</body>
+</html>

@@ -160,30 +160,29 @@ VALUES
 INSERT INTO cliente
 (id_cliente, nombre, apellidos, correo, telefono_de_contacto)
 VALUES
-    (1, 'Juan', 'Pérez García', 'juan.perez', '5552000001'),
-    (2, 'Laura', 'López Hernández', 'laura.lopez', '5552000002'),
-    (3, 'Miguel', 'Sánchez Ramírez', 'miguel.sanchez', '5552000003'),
-    (4, 'Carlos', 'Ramírez Torres', 'carlos.ramirez', '5552000004'),
-    (5, 'María', 'González Flores', 'maria.gonzalez', '5552000005'),
-    (6, 'José', 'Martínez Castillo', 'jose.martinez', '5552000006'),
-    (7, 'Ana', 'Rodríguez Morales', 'ana.rodriguez', '5552000007'),
-    (8, 'Pedro', 'Fernández Cruz', 'pedro.fernandez', '5552000008'),
-    (9, 'Sofía', 'Díaz Mendoza', 'sofia.diaz', '5552000009'),
-    (10, 'Daniel', 'Hernández Vargas', 'daniel.hernandez', '5552000010'),
-    (11, 'Valeria', 'Torres Jiménez', 'valeria.torres', '5552000011'),
-    (12, 'Alejandro', 'Ruiz Sánchez', 'alejandro.ruiz', '5552000012'),
-    (13, 'Gabriela', 'Moreno Ortiz', 'gabriela.moreno', '5552000013'),
-    (14, 'Fernando', 'Álvarez Romero', 'fernando.alvarez', '5552000014'),
-    (15, 'Camila', 'Navarro Reyes', 'camila.navarro', '5552000015'),
-    (16, 'Ricardo', 'Mendoza Silva', 'ricardo.mendoza', '5552000016'),
-    (17, 'Isabella', 'Castro Vega', 'isabella.castro', '5552000017'),
-    (18, 'Andrés', 'Ortega Ríos', 'andres.ortega', '5552000018'),
-    (19, 'Daniela', 'Medina Campos', 'daniela.medina', '5552000019'),
-    (20, 'Roberto', 'Flores Aguilar', 'roberto.flores', '5552000020'),
-    (21, 'Lucía', 'Vargas Delgado', 'lucia.vargas', '5552000021'),
-    (22, 'Emilio', 'Rojas Cabrera', 'emilio.rojas', '5552000022'),
-    (23, 'Natalia', 'Guerrero Ponce', 'natalia.guerrero', '5552000023');
-
+    (1, 'Juan', 'Pérez García', 'juan.perez@cvi.com', '5552000001'),
+    (2, 'Laura', 'López Hernández', 'laura.lopez@cvi.com', '5552000002'),
+    (3, 'Miguel', 'Sánchez Ramírez', 'miguel.sanchez@cvi.com', '5552000003'),
+    (4, 'Carlos', 'Ramírez Torres', 'carlos.ramirez@cvi.com', '5552000004'),
+    (5, 'María', 'González Flores', 'maria.gonzalez@cvi.com', '5552000005'),
+    (6, 'José', 'Martínez Castillo', 'jose.martinez@cvi.com', '5552000006'),
+    (7, 'Ana', 'Rodríguez Morales', 'ana.rodriguez@cvi.com', '5552000007'),
+    (8, 'Pedro', 'Fernández Cruz', 'pedro.fernandez@cvi.com', '5552000008'),
+    (9, 'Sofía', 'Díaz Mendoza', 'sofia.diaz@cvi.com', '5552000009'),
+    (10, 'Daniel', 'Hernández Vargas', 'daniel.hernandez@cvi.com', '5552000010'),
+    (11, 'Valeria', 'Torres Jiménez', 'valeria.torres@cvi.com', '5552000011'),
+    (12, 'Alejandro', 'Ruiz Sánchez', 'alejandro.ruiz@cvi.com', '5552000012'),
+    (13, 'Gabriela', 'Moreno Ortiz', 'gabriela.moreno@cvi.com', '5552000013'),
+    (14, 'Fernando', 'Álvarez Romero', 'fernando.alvarez@cvi.com', '5552000014'),
+    (15, 'Camila', 'Navarro Reyes', 'camila.navarro@cvi.com', '5552000015'),
+    (16, 'Ricardo', 'Mendoza Silva', 'ricardo.mendoza@cvi.com', '5552000016'),
+    (17, 'Isabella', 'Castro Vega', 'isabella.castro@cvi.com', '5552000017'),
+    (18, 'Andrés', 'Ortega Ríos', 'andres.ortega@cvi.com', '5552000018'),
+    (19, 'Daniela', 'Medina Campos', 'daniela.medina@cvi.com', '5552000019'),
+    (20, 'Roberto', 'Flores Aguilar', 'roberto.flores@cvi.com', '5552000020'),
+    (21, 'Lucía', 'Vargas Delgado', 'lucia.vargas@cvi.com', '5552000021'),
+    (22, 'Emilio', 'Rojas Cabrera', 'emilio.rojas@cvi.com', '5552000022'),
+    (23, 'Natalia', 'Guerrero Ponce', 'natalia.guerrero@cvi.com', '5552000023');
 
 -- ==========================================
 -- PRODUCTOS / MENÚ

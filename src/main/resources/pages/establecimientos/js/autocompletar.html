@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<body>
+<script type="text/javascript" th:fragment="jsEstablecimientoAutocompletar">
+    $(window).on('load',function (){
+            $("#telefono").autocomplete({
+                source: function(request,response){
+                    $.ajax({
+                        url:"/establecimientos/buscar-establecimiento-telefono/"+request.term,
+                        dataType:"json",
+                        data:{ term: request.term },
+                        success: function(data){
+                            response($.map(data,function(item){
+                                return{
+                                    label: item.telefono,
+                                    value:item.telefono
+                                };
+                            }));
+                        },
+                    });
+                },
+                minLength: 2,
+                select: function(event,ui){
+                    $("#telefono").val(ui.item.label);
+                    return false;
+                }
+            });
+        }
+    );
+
+
+</script>
+</body>
+</html>

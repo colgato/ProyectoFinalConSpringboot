@@ -2,7 +2,7 @@ package mx.unam.dgtic.mod6E2Junit;
 
 
 import jakarta.transaction.Transactional;
-import mx.unam.dgtic.model.entity.Producto;
+import mx.unam.dgtic.model.producto.entity.Producto;
 import mx.unam.dgtic.repository.ProductoRespository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

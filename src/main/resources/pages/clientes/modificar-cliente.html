@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:replace="~{templates/general-template :: head}">
+</head>
+<body>
+<header th:replace="~{templates/general-template :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div class="row justify-content-center">
+
+        <form th:action="@{/clientes/buscar-cliente-lista}" th:object="${clienteDTO}" method="post">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label for="correo">Correo</label>
+                        <input type="text" class="form-control" id="correo"
+                               placeholder="Buscar correo de cliente" required="required"
+                               th:field="*{correo}">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <br/>
+                    <button type="submit" class="btn-save">Buscar</button>
+                </div>
+            </div>
+        </form>
+
+        <span th:if="${datos!=null}" class="d-block p-2 text-bg-dark">Cambiar datos</span>
+        <form th:if="${datos!=null}" method="post" th:action="@{/clientes/actualizar-cliente}" th:object="${datos}">
+            <input type="hidden" th:field="*{id}">
+            <div th:replace="~{templates/alerts :: alerts}"/>
+
+            <!--nombre-->
+            <div class="col-5">
+                <label for="nombre" class="form-label">Nombre: </label>
+                <input type="text" class="form-control" id="nombre" th:field="*{nombre}"
+                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                       placeholder="José Alfredo">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}"
+                     th:errors="*{nombre}"></div>
+            </div>
+
+            <!--apellidos-->
+            <div class="col-5">
+                <label for="apellidos" class="form-label">Apellidos: </label>
+                <input type="text" class="form-control" id="apellidos" th:field="*{apellidos}"
+                       th:classappend="${#fields.hasErrors('apellidos')} ? 'is-invalid'"
+                       placeholder="López Pulido">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('apellidos')}"
+                     th:errors="*{apellidos}"></div>
+            </div>
+
+            <!--correo no editable-->
+            <div class="col-5">
+                <label for="correo1" class="form-label">Correo: </label>
+                <input type="hidden" th:field="*{correo}">
+                <input type="text" class="form-control" id="correo1" th:value="*{correo}" disabled>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}"
+                     th:errors="*{correo}"></div>
+            </div>
+
+            <!--telefono-->
+            <div class="col-5">
+                <label for="telefono" class="form-label">Número telefónico: </label>
+                <input type="text" class="form-control" id="telefono" th:field="*{telefono}"
+                       th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'"
+                       placeholder="+52551521359874">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}"
+                     th:errors="*{telefono}"></div>
+            </div>
+
+            <div class="col-8">
+                <br/>
+                <button type="submit" class=" btn btn-save">Guardar</button>
+            </div>
+        </form>
+
+        <!--Para eliminar-->
+        <form th:if="${datos!=null}" method="post"
+              th:action="@{/clientes/eliminar-cliente/{id}(id=${datos.id})}"
+              onsubmit="return confirm('¿Seguro que deseas eliminar este cliente?');">
+            <div class="col-8">
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{templates/general-template :: footer}"></footer>
+<script th:replace="~{clientes/js/autocompletar::jsClienteAutocompletar}"></script>
+</body>
+</html>

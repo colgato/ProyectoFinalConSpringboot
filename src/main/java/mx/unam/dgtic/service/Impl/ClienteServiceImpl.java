@@ -1,11 +1,14 @@
 package mx.unam.dgtic.service.Impl;
 
+import mx.unam.dgtic.model.cliente.dto.ClienteBusquedaDTO;
 import mx.unam.dgtic.model.cliente.dto.ClienteDTO;
 import mx.unam.dgtic.model.cliente.entity.Cliente;
 import mx.unam.dgtic.repository.ClienteRepository;
 import mx.unam.dgtic.service.IClienteService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -44,16 +47,59 @@ public class ClienteServiceImpl implements IClienteService {
 
     @Override
     public void guardar(ClienteDTO clienteDto){
-        clienteRepository.save(convertirDTOtoEntity(clienteDto));
+        if(clienteDto.getId()!=null){ //si ya existe el cliente actualiza
+            Cliente cliente=Cliente.builder()
+                    .id(clienteDto.getId())
+                    .nombre(clienteDto.getNombre())
+                    .apellidos(clienteDto.getApellidos())
+                    .telefono(clienteDto.getTelefono())
+                    .correo(clienteDto.getCorreo())
+                    .build();
+            clienteRepository.save(cliente);
+
+        }else { //si no existe el cliente crea y asigna id
+            clienteRepository.save(convertirDTOtoEntity(clienteDto));
+        }
     }
+
+
+    @Override
+    public Boolean verificarExistePorCorreo(String correo) {
+        return clienteRepository.existsByCorreo(correo);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClienteBusquedaDTO> findClienteView(String dato) {
+        return clienteRepository.findClienteView(dato);
+    }
+
+    @Override
+    public void eliminarPorId(Integer id) {
+        if (id==null || !clienteRepository.existsById(id)){
+            throw new RuntimeException("Cliente no encontrado por id:"+id);
+        }
+        clienteRepository.deleteById(id);
+    }
+
 
     private Cliente convertirDTOtoEntity(ClienteDTO clienteDto){
         Cliente cliente= Cliente.builder()
                 .nombre(clienteDto.getNombre())
                 .apellidos(clienteDto.getApellidos())
                 .correo(clienteDto.getCorreo())
-                .telefono_de_contacto(clienteDto.getTelefono_de_contacto())
+                .telefono(clienteDto.getTelefono())
                 .build();
         return cliente;
+    }
+
+    private ClienteDTO convertirEntitytoDTO(Cliente cliente){
+        ClienteDTO clienteDTO= ClienteDTO.builder()
+                .nombre(cliente.getNombre())
+                .apellidos(cliente.getApellidos())
+                .correo(cliente.getCorreo())
+                .telefono(cliente.getTelefono())
+                .build();
+        return clienteDTO;
     }
 }
