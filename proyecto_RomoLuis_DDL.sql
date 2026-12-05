@@ -1,4 +1,4 @@
-drop database cvi;
+drop database if exists cvi;
 
 create database cvi character set utf8mb4 collate utf8mb4_unicode_ci;
 
@@ -57,6 +57,7 @@ create table producto(
                          descripcion varchar(300) default "",
                          precio decimal(10,2) default 0,
                          disponibilidad boolean default true,
+                         cantidad int default 0,
                          id_establecimiento int not null,
                          primary key(id_producto),
                          constraint fk_producto_establecimiento foreign key (id_establecimiento)
@@ -119,8 +120,7 @@ ALTER TABLE detalle_pedido
     ADD CONSTRAINT uq_detalle_pedido_producto
         UNIQUE (id_pedido, id_producto);
 
-ALTER TABLE producto
-    MODIFY COLUMN precio DECIMAL(10,2) DEFAULT 0;
+
 
 
 

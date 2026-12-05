@@ -1,7 +1,7 @@
 package mx.unam.dgtic.mod6E2Junit;
 
 import jakarta.transaction.Transactional;
-import mx.unam.dgtic.model.entity.Pago;
+import mx.unam.dgtic.model.pago.entity.Pago;
 import mx.unam.dgtic.repository.PagoRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
