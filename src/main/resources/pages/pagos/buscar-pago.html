@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{templates/general-template :: head}"></head>
+<body>
+<header th:replace="~{templates/general-template :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div th:replace="~{templates/alerts :: alerts}"/>
+
+    <!--formulario busqueda-->
+    <form th:action="@{/pagos/buscar-pago-lista}" th:object="${pagoBusquedaFechaDTO}" method="post">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <label for="fechaInicio" class="form-label">Fecha inicio</label>
+                <input type="date" class="form-control" id="fechaInicio"
+                       th:field="*{fechaInicio}"
+                       th:classappend="${#fields.hasErrors('fechaInicio')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('fechaInicio')}"
+                     th:errors="*{fechaInicio}"></div>
+            </div>
+            <div class="col-md-4">
+                <label for="fechaFin" class="form-label">Fecha fin</label>
+                <input type="date" class="form-control" id="fechaFin"
+                       th:field="*{fechaFin}"
+                       th:classappend="${#fields.hasErrors('fechaFin')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('fechaFin')}"
+                     th:errors="*{fechaFin}"></div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary form-control">Buscar</button>
+            </div>
+        </div>
+    </form>
+
+    <!--resultados de la busqueda-->
+    <div th:if="${pagos != null}" class="mt-4">
+        <h3>Resultados</h3>
+
+        <table class="table table-striped table-hover" th:if="${!pagos.isEmpty()}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Monto</th>
+                <th>Tipo de Pago</th>
+                <th>Estado</th>
+                <th>Pedido id</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${pagos}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${#dates.format(p.fecha, 'dd/MM/yyyy')}"></td>
+                <td th:text="${#numbers.formatDecimal(p.monto, 1, 2)}"></td>
+                <td th:text="${p.metodoPago.valor}"></td>
+                <td th:text="${p.estado.valor}"></td>
+                <td th:text="${p.pedido.id}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{templates/general-template :: footer}"></footer>
+</body>
+</html>

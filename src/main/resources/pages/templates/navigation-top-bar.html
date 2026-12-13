@@ -1,0 +1,51 @@
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/home}">CVI</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse navbar" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle btn-registrate" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Registrate
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item btn-other" th:href="@{/clientes/registro-cliente}">Para clientes</a></li>
+                        <li><a class="dropdown-item btn-other" th:href="@{/establecimientos/registro-empresa}">Para empresa</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle btn-other" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Modificar registro
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item btn-other" th:href="@{/clientes/buscar-cliente-lista}">Modificar datos cliente</a></li>
+                        <li><a class="dropdown-item btn-other" th:href="@{/establecimientos/buscar-establecimiento-lista}">Modificar datos establecimiento</a></li>
+                    </ul>
+                </li>
+                <!--pagos-->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle btn-other" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Información de pagos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item btn-other" th:href="@{/pagos/buscar-pago-lista}">Buscar por fecha</a></li>
+                        <li><a class="dropdown-item btn-other" th:href="@{/detalles/buscar-detalle-lista}">Calcular total de cuenta</a></li>
+                    </ul>
+                </li>
+
+                <!--pedidos-->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle btn-other" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Información de pedidos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item btn-other" th:href="@{/pedidos/buscar-pedido-lista}">Buscar por estado</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

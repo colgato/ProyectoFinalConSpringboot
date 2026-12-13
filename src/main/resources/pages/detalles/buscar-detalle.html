@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{templates/general-template :: head}"></head>
+<body>
+<header th:replace="~{templates/general-template :: header}"></header>
+
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+
+    <div th:replace="~{templates/alerts :: alerts}"/>
+
+    <!-- Formulario de búsqueda -->
+    <form th:action="@{/detalles/buscar-detalle-lista}"
+          th:object="${detalleBusquedaPorIdPedidoDTO}" method="post">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <label for="idPedido" class="form-label">ID del pedido</label>
+                <input type="number" class="form-control" id="idPedido"
+                       th:field="*{idPedido}"
+                       min="1"
+                       placeholder="Ej. 1"
+                       th:classappend="${#fields.hasErrors('idPedido')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('idPedido')}"
+                     th:errors="*{idPedido}"></div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary form-control">Buscar</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Resultados -->
+    <div th:if="${detalles != null}" class="mt-4">
+        <h3>Detalles del pedido <span th:text="${detalleBusquedaPorIdPedidoDTO.idPedido}"></span></h3>
+
+        <table class="table table-striped table-hover" th:if="${!detalles.isEmpty()}">
+            <thead>
+            <tr>
+                <th>ID detalle</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Subtotal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${detalles}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.producto.nombre}"></td>   <!-- ajusta al campo real -->
+                <td th:text="${d.cantidad}"></td>
+                <td th:text="${'$' + #numbers.formatDecimal(d.precio, 1, 2)}"></td>
+                <td th:text="${'$' + #numbers.formatDecimal(d.cantidad * d.precio, 1, 2)}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr class="table-dark">
+                <td colspan="4" class="text-end"><strong>Total</strong></td>
+                <td th:text="${'$' + #numbers.formatDecimal(total, 1, 2)}"></td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{templates/general-template :: footer}"></footer>
+</body>
+</html>
